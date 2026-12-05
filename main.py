@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""news-image-20261204 v1: draws a newspaper front page summing up the world
-news of Friday 4 December 2026 (as reported by 08:00 Beijing time) into
+"""news-image-20261204 v2: draws a newspaper front page summing up the world
+news of Friday 4 December 2026 (as reported by 16:00 UTC) into a
 1024x1024 PNG. Standard library only, deterministic, no network, no fonts,
 no external assets: own 5x7 bitmap font, own PNG encoder, icons drawn
 with code."""
@@ -379,72 +379,80 @@ ICONS = {
 
 # ---------------------------------------------------------------- stories
 # (category, icon, headline, summary) — every fact verified from news
-# reported by 08:00 Beijing, 4 Dec 2026.
+# reported by 16:00 UTC, 4 Dec 2026.
 LEADS = [
     ("CONFLICT", "burst",
      "KYIV MALL HIT AS RUSSIA STRIKES THIRD DAY",
      "Russian strikes hit a Kyiv mall, killing four, on day three of attacks."),
     ("UNITED STATES", "gavel",
      "SENATE SENDS EPSTEIN FILES BILL TO TRUMP",
-     "Senate passes the Epstein files bill unanimously; Trump must now decide."),
+     "Senate passes the Epstein files bill by voice vote; House backed it 419-4."),
     ("INDIA", "building",
      "INDIA PASSES WOMEN'S RESERVATION BILLS",
      "Rajya Sabha clears three women's reservation bills, 177 votes to 65."),
 ]
 
 STORIES = [
+    ("WORLD", "burst", "SAROV BLAST KILLS FIVE",
+     "Blast and fire at Russia's Sarov nuclear centre; radiation normal."),
+    ("WORLD", "flag", "SYRIAN OFFICERS DIE IN SAUDI",
+     "Navy chief among four dead at a Saudi base; cause disputed."),
+    ("UNITED STATES", "gavel", "TRUMP SIGNS PERMIT BILL",
+     "Trump signs law capping project reviews at 60 days; Keystone vow."),
+    ("MARKETS", "chart", "BITCOIN HITS TWO-YEAR LOW",
+     "Bitcoin falls below $51,000 on quantum encryption fears."),
     ("DIPLOMACY", "globe", "UAE QUITS SUDAN PEACE QUAD",
      "The UAE leaves the four-nation group seeking an end to Sudan's war."),
-    ("AFRICA", "heart", "UN SEEKS $2.8BN TO FIGHT HUNGER",
+    ("AFRICA", "heart", "UN WARNS $2.8BN HUNGER GAP",
      "Guterres warns of famine risk in Sudan, South Sudan and Somalia."),
     ("ASIA", "flag", "KIM WRAPS STATE VISIT TO CHINA",
      "Kim Jong Un ends his Dec 1-3 state visit to Beijing after talks."),
     ("ASIA", "globe", "HASINA DELAYS RETURN HOME",
      "Ex-PM Sheikh Hasina postpones her planned Dec 16 return amid threats."),
     ("ASIA", "cloud", "NEPAL DECLARES 3,915 FLOOD DEAD",
-     "Nepal declares thousands missing in August floods dead."),
+     "Nepal declares 3,915 missing in floods dead; toll above 5,000."),
     ("DIPLOMACY", "globe", "RUBIO WARNS OF WAR SPILLOVER",
      "Marco Rubio warns at NATO talks the Ukraine war could spread wider."),
     ("MIDDLE EAST", "flag", "ISRAEL BACKS GAZA FORCE",
-     "Israel approves a limited stabilisation force for Gaza."),
+     "Up to 500 foreign troops may deploy to Rafah within 60 days."),
     ("MIDDLE EAST", "gavel", "UN REPORT ON LEBANON",
      "A UN report says Israel likely committed crimes against humanity."),
     ("EUROPE", "trophy", "NORWAY TO AXE NOBEL CHIEF",
      "Norway's ruling party moves to remove the Nobel Peace Prize chief."),
-    ("EUROPE", "globe", "SWEDEN AND INDIA DEEPEN TIES",
-     "Swedish PM Ulf Kristersson signals a continued partnership with India."),
+    ("EUROPE", "globe", "KRISTERSSON RE-ELECTED",
+     "Modi congratulates Kristersson after his re-election as PM."),
     ("ASIA", "chart", "ADB GIVES $350M FOR SCHOOLS",
      "The Asian Development Bank approves $350m for education in Bangladesh."),
     ("ASIA", "building", "NEPAL UNVEILS VISION 2040",
      "Nepal launches a plan for a cleaner, safer and greener Kathmandu Valley."),
     ("EUROPE", "building", "ROMANIA LEADER DEFENDS SPEECH",
      "President Nicusor Dan rejects claims his speech excused corruption."),
-    ("INDIA", "flag", "LADAKH TO ELECT HILL COUNCILS",
-     "Ladakh prepares first elections to eight Autonomous Hill Councils."),
+    ("INDIA", "flag", "LADAKH VOTES IN POLLS",
+     "First simultaneous polls for 100 seats in eight hill councils."),
     ("BUSINESS", "chart", "FLIPKART NAMES NEW CHIEF",
      "Walmart names Rohit Bhagat as Flipkart CEO from February 2027."),
     ("TECH", "rocket", "ANTHROPIC PLANS INDIA AI LAB",
      "AI firm Anthropic plans an applied AI laboratory in India in early 2027."),
-    ("MARKETS", "chart", "SENSEX JUMPS 500 POINTS",
-     "Indian shares open higher, tracking Asian markets; Nifty above 25,800."),
+    ("INDIA", "chart", "RBI HIKES RATE TO 6%",
+     "RBI lifts repo rate 50 points to 6%; Sensex still gains 527."),
     ("TECH", "flask", "NVIDIA CHIEF GRILLED ON CHIPS",
      "Jensen Huang tells a US Senate panel some Nvidia chips reached China."),
     ("BUSINESS", "bolt", "94,000 CARS RECALLED",
-     "Hyundai, Kia, Ford and Volkswagen recall over 94,000 vehicles."),
+     "Five makers recall 94,584 cars in South Korea over defects."),
     ("BUSINESS", "chart", "RAZORPAY FILES NEW IPO PAPERS",
      "Indian payments firm Razorpay files updated papers for its IPO."),
     ("INDIA", "chart", "SUGARCANE PRICE UP IN UP",
-     "Uttar Pradesh raises sugarcane prices by up to 50 rupees a quintal."),
-    ("SPORT", "chess", "GUKESH DRAWS GAME 7 IN GENEVA",
-     "World champion D Gukesh draws with Javokhir Sindarov in Geneva."),
+     "UP raises sugarcane price by Rs 50 a quintal to Rs 450."),
+    ("SPORT", "chess", "GUKESH DRAWS GAME 8",
+     "Sindarov draws Game 8 and leads Gukesh 5-3 with six games left."),
     ("SPORT", "ball", "HAALAND PASSES 100 AT ETIHAD",
-     "Erling Haaland scores his 100th Premier League goal at home."),
+     "Erling Haaland scores his 100th goal at the Etihad as City beat Leeds 2-0."),
     ("SPORT", "ball", "ARSENAL HELD BY BRENTFORD",
      "League leaders Arsenal draw 1-1 at Brentford; Liverpool win late."),
     ("SPORT", "ball", "UNITED LOSE AT NEWCASTLE",
      "Manchester United's winless league run stretches to 11 games."),
     ("SPORT", "trophy", "NARANG TO LEAD INDIAN OLYMPICS",
-     "Olympic medallist Gagan Narang is set to lead Indian Olympic body."),
+     "Gagan Narang is elected unopposed as IOA president for 2026-30."),
     ("SPORT", "ball", "ABHISHEK SHARMA HITS 140",
      "Abhishek Sharma stars with 140 runs and wickets in a win over Mumbai."),
     ("EDUCATION", "book", "CAT 2026 ANSWER KEY RELEASED",
@@ -455,53 +463,69 @@ STORIES = [
      "Scientists find traces of an ancient mountain range bigger than any."),
     ("DISASTER", "bolt", "QUAKE SHAKES NORTHERN TURKEY",
      "A magnitude 5.5 earthquake strikes Turkey's Corum province."),
-    ("DISASTER", "bolt", "ALASKA QUAKE AFTERSHOCKS",
-     "A magnitude 5.7 aftershock hits the Bering Sea after the 7.4 quake."),
+    ("DISASTER", "bolt", "ALASKA QUAKE HITS BERING SEA",
+     "A magnitude 5.7 quake hits the Bering Sea after the 7.4 tremor."),
     ("INDIA", "flask", "DRDO GETS NEW CHAIRMAN",
      "Scientist Jagannath Nayak takes charge of India's defence research."),
     ("ENVIRONMENT", "heart", "FOUR TIGERS FOUND DEAD",
      "Four tigers, including a tigress and two cubs, are found dead."),
     ("AFRICA", "cloud", "BOAT CAPSIZES OFF MAURITANIA",
-     "A migrant boat capsizes off the coast of Mauritania."),
+     "A boat capsizes off Mauritania; more than 100 feared dead."),
     ("UNITED STATES", "gavel", "FORT HOOD GUNMAN FACES EXECUTION",
-     "A US appeals court clears the way for the Dec 5 execution of Hasan."),
+     "Court lifts stay; execution set for Dec 5 as lawyers appeal."),
     ("UNITED STATES", "gavel", "US MAN HELD OVER TEMPLE THREAT",
      "A US man is held for threatening a Hindu temple."),
     ("MIDDLE EAST", "burst", "SETTLERS SET FIRE TO CHURCHES",
      "Israeli settlers set fire to churches in the occupied West Bank."),
     ("AFRICA", "gavel", "KENYA COURT BACKS POLL CASE",
-     "Kenya's High Court approves a case against the poll commission chief."),
-    ("MARKETS", "chart", "RBI RATE CALL DUE TOMORROW",
-     "India's central bank announces its repo rate decision on Dec 5."),
+     "Kenya court takes up case over poll chief's staff moves."),
+    ("MARKETS", "chart", "OIL FALLS ON SUPPLY GLUT",
+     "Brent settles at $92.94 as US output hits a record high."),
+    ("UNITED STATES", "gavel", "CALIFORNIA DROPS DEATH PENALTY",
+     "Attorney general ends defence of capital punishment in court."),
+    ("UNITED STATES", "gavel", "JUDGE BLOCKS TRUMP ARCH",
+     "Judge Chutkan bars the 250-foot arch; Congress approval needed."),
+    ("SPORT", "trophy", "BARKER RETIRES AFTER CRASH",
+     "Olympic cycling gold medallist, 32, ends career after concussion."),
+    ("CULTURE", "book", "ZELLIGE ROW SPLITS UNESCO",
+     "Algeria's tile craft listed; Morocco objects over its own claim."),
+    ("CLIMATE", "cloud", "EU WEATHER COST PUT AT 112BN",
+     "Summer heat and drought may cost the EU 112 billion euros."),
+    ("SCIENCE", "rocket", "GAIA FINDS 23 BLACK HOLES",
+     "ESA data release lists 23 dormant black holes and 9,600 planets."),
+    ("SPORT", "ball", "WOODS SHOOTS 77 ON RETURN",
+     "Tiger Woods is last after 867 days away at the Hero Challenge."),
+    ("WORLD", "flag", "US CLEARS SYRIA MILITARY AID",
+     "Trump opens door to US military aid; Damascus welcomes move."),
 ]
 
 # ---------------------------------------------------------------- layout
 
 def draw_masthead(cv):
     cv.fill_rect(14, 10, W - 28, 4, ACCENT)
-    cv.draw_text_center(0, 24, W, "THE WORLD IN ONE DAY", 5, INK)
-    cv.draw_text_center(0, 66, W, "FRIDAY 4 DECEMBER 2026", 3, ACCENT)
-    cv.draw_text_center(0, 94, W, "AS OF 4 DEC 2026 · 08:00 BEIJING TIME", 2, MUTED)
-    cv.hline(14, 116, W - 28, RULE, 2)
+    cv.draw_text_center(0, 22, W, "THE WORLD IN ONE DAY", 5, INK)
+    cv.draw_text_center(0, 62, W, "FRIDAY 4 DECEMBER 2026", 3, ACCENT)
+    cv.draw_text_center(0, 88, W, "AS OF 4 DEC 2026 · 16:00 UTC", 2, MUTED)
+    cv.hline(14, 108, W - 28, RULE, 2)
 
 
 def draw_lead(cv, x, y, w, h, cat, icon, headline, summary):
     cv.fill_rect(x, y, w, h, CARD)
     cv.rect(x, y, w, h, LIGHT, 1)
     cv.fill_rect(x, y, w, 3, ACCENT)
-    ICONS[icon](cv, x + w - 40, y + 6, 30, INK)
-    cv.draw_text(x + 10, y + 14, cat, 1, ACCENT)
+    ICONS[icon](cv, x + w - 40, y + 4, 30, INK)
+    cv.draw_text(x + 10, y + 12, cat, 1, ACCENT)
     lines = wrap_text(headline, w - 20, 3)
     if len(lines) > 3:
         OVERFLOWS.append("OVERFLOW lead headline %r -> %d lines" % (headline, len(lines)))
-    yy = y + 36
+    yy = y + 34
     for ln in lines[:3]:
         cv.draw_text(x + 10, yy, ln, 3, INK)
         yy += 22
     slines = wrap_text(summary, w - 20, 2)
     if len(slines) > 3:
         OVERFLOWS.append("OVERFLOW lead summary %r -> %d lines" % (summary, len(slines)))
-    yy = y + 108
+    yy = y + 102
     for ln in slines[:3]:
         cv.draw_text(x + 10, yy, ln, 2, MUTED)
         yy += 15
@@ -510,50 +534,48 @@ def draw_lead(cv, x, y, w, h, cat, icon, headline, summary):
 def draw_panel(cv, x, y, w, h, cat, icon, headline, summary):
     cv.fill_rect(x, y, w, h, CARD)
     cv.rect(x, y, w, h, LIGHT, 1)
-    cv.draw_text(x + 8, y + 5, cat, 1, ACCENT)
-    ICONS[icon](cv, x + 8, y + 18, 28, INK)
+    cv.draw_text(x + 8, y + 2, cat, 1, ACCENT)
+    ICONS[icon](cv, x + 8, y + 8, 28, INK)
     lines = wrap_text(headline, w - 50, 2)
     if len(lines) > 2:
         OVERFLOWS.append("OVERFLOW headline %r -> %d lines" % (headline, len(lines)))
-    yy = y + 16
+    yy = y + 9
     for ln in lines[:2]:
         cv.draw_text(x + 42, yy, ln, 2, INK)
-        yy += 16
+        yy += 15
     slines = wrap_text(summary, w - 16, 1)
     if len(slines) > 2:
         OVERFLOWS.append("OVERFLOW summary %r -> %d lines" % (summary, len(slines)))
-    yy = y + 48
+    yy = y + 38
     for ln in slines[:2]:
         cv.draw_text(x + 8, yy, ln, 1, MUTED)
-        yy += 9
+        yy += 8
 
 
 def build():
     cv = Canvas(W, H, PAPER)
     draw_masthead(cv)
     # section label
-    cv.draw_text(14, 124, "TOP STORIES", 2, ACCENT)
-    cv.hline(150, 130, W - 164, LIGHT, 2)
+    cv.draw_text(14, 116, "TOP STORIES", 2, ACCENT)
+    cv.hline(150, 122, W - 164, LIGHT, 2)
     # leads: 3 across
     lw = (W - 28 - 2 * 8) // 3
-    ly = 142
-    lh = 156
+    ly = 130
+    lh = 148
     for i, (cat, icon, head, summ) in enumerate(LEADS):
         draw_lead(cv, 14 + i * (lw + 8), ly, lw, lh, cat, icon, head, summ)
-    # grid: 4 columns x 10 rows
+    # grid: 4 columns x 13 rows
     gw = (W - 28 - 3 * 8) // 4
-    gh = 65
-    gap = 3
-    gy = 306
+    gh = 54
+    gap = 2
+    gy = 286
     for idx, (cat, icon, head, summ) in enumerate(STORIES):
         r, c = divmod(idx, 4)
         x = 14 + c * (gw + 8)
         y = gy + r * (gh + gap)
         draw_panel(cv, x, y, gw, gh, cat, icon, head, summ)
-    # footer
-    fy = gy + 10 * (gh + gap) + 6
-    cv.draw_text_center(0, fy, W, "43 STORIES FROM FRIDAY 4 DECEMBER 2026", 1, INK)
-    cv.draw_text_center(0, fy + 11, W, "SOURCES: REUTERS, AP, AFP, CNN, AL JAZEERA, THE ECONOMIC TIMES, THE TIMES", 1, MUTED)
+    # footer: single line
+    cv.draw_text_center(0, 1015, W, "55 STORIES FROM FRIDAY 4 DECEMBER 2026 · SOURCES: REUTERS, AP, AFP, BBC, AL JAZEERA", 1, INK)
     return cv
 
 
